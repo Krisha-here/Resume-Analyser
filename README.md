@@ -14,6 +14,10 @@ A React and Vite frontend for submitting a resume to an existing n8n workflow. T
 3. Start the development server with `npm run dev`.
 4. Create a production build with `npm run build`.
 
+## Deploy to GitHub Pages
+
+The `main` branch is configured to build and deploy through `.github/workflows/deploy-pages.yml`. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow publishes the site at `https://krisha-here.github.io/Resume-Analyser/` and injects the configured n8n form URL as the public `VITE_N8N_WEBHOOK_URL` build variable. This URL is public configuration, not a credential.
+
 For a Webhook URL, the frontend sends `Full Name`, `Email`, `Resume`, `Target Job Role`, and `Job Description` as multipart form-data fields, plus a dynamically generated `submittedAt` ISO timestamp and `formMode` (`test` in Vite development, `production` in production builds). For an n8n Form Trigger URL (`/form/` or `/form-test/`), it sends the generated `field-0` through `field-4` multipart names in the order exposed by that trigger; n8n maps these to the configured output labels and generates `submittedAt` and `formMode` itself. The `Resume` field is always the selected PDF `File` itself, not a filename or base64 value. The browser generates the multipart content type and boundary; n8n can derive filename, MIME type, size, and binary data from the upload.
 
 ## Webhook response
